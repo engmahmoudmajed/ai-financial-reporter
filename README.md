@@ -1,77 +1,74 @@
-# React + TypeScript + Vite
+# AI Financial Reporter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript + Vite app that generates stock market summaries using OpenRouter for AI analysis and Polygon for historical pricing data.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add one or more stock tickers
+- Fetch recent daily stock data from Polygon
+- Generate a clear AI financial report with trend, volatility, and investment insights
+- Render reports in readable sections and bullet points
+- Keep API keys local with `.env`
 
-## React Compiler
+## Quick Start
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### Install dependencies
 
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Create local env file
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Copy the example and add your real keys:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cp .env.example .env
 ```
+
+Then edit `.env`:
+
+```env
+VITE_AI_API_KEY=your_openrouter_api_key_here
+VITE_POLYGON_API_KEY=your_polygon_api_key_here
+```
+
+### Run the app
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+## Available Scripts
+
+- `npm run dev` — start the Vite development server
+- `npm run build` — build the production app
+- `npm run preview` — preview the built app locally
+- `npm run lint` — run ESLint across the project
+
+## Project Structure
+
+- `src/App.tsx` — main React application and API integration
+- `src/index.css` — application styles and report layout
+- `utils/dates.ts` — date range helper for Polygon
+- `.env.example` — environment variable template
+
+## Environment Variables
+
+This project uses environment variables via Vite:
+
+- `VITE_AI_API_KEY` — OpenRouter API key
+- `VITE_POLYGON_API_KEY` — Polygon API key
+
+> `.env` is ignored by git. Only `.env.example` is committed.
+
+## Notes
+
+- Keep API keys out of source control.
+- The app reads `import.meta.env` values at build time.
+
+## License
+
+Provided as-is.
